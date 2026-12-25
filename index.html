@@ -354,6 +354,24 @@
       word-break: break-word !important;
       line-height: 1.34 !important;
     }
+    /* Tabel Data Master (Kode Klasifikasi & Jenis Surat): tinggi baris & header identik di setiap halaman */
+    table.dataTable.table-master-uniform thead th {
+      height: 40px !important;
+      padding: 8px 10px !important;
+    }
+    table.dataTable.table-master-uniform tbody tr {
+      height: 48px !important;
+    }
+    table.dataTable.table-master-uniform tbody td:not(.dataTables_empty) {
+      height: 48px !important;
+      padding: 6px 10px !important;
+      line-height: 1.3 !important;
+      vertical-align: middle !important;
+    }
+    table.dataTable.table-master-uniform tbody td .cell-clamp-2 {
+      max-height: 34px;
+      line-height: 1.3;
+    }
     @keyframes dukRowHighlight {
       0% { background-color: rgba(37, 99, 235, 0.24); }
       100% { background-color: transparent; }
@@ -734,7 +752,7 @@
           <div id="portal-panel-login">
             <div class="mb-6">
               <span class="inline-block rounded-lg bg-brand-50 dark:bg-brand-600/20 px-3 py-1 text-xs font-bold text-brand-600 dark:text-blue-300 mb-2">ADMIN AUTHENTICATION</span>
-              <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Selamat Datang Kembali 👋</h3>
+              <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Selamat Datang Kembali</h3>
               <p class="text-sm text-slate-500 dark:text-slate-300 mt-1">Masuk menggunakan akun Administrator SMA Negeri 38 Jakarta.</p>
             </div>
 
@@ -749,7 +767,7 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Email Admin</label>
                 <div class="relative">
                   <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                  <input id="login-email" type="email" required placeholder="Email admin"
+                  <input id="login-email" type="email" required placeholder="User Admin"
                     class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-11 pr-4 py-3 text-sm text-slate-800 dark:text-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition" />
                 </div>
               </div>
@@ -795,7 +813,7 @@
             <form id="form-guest-request" class="space-y-3.5">
               <div>
                 <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap Pemohon / Instansi</label>
-                <input id="guest-nama" type="text" required placeholder="Contoh: Budi Santoso (Kelas XII IPA 1)"
+                <input id="guest-nama" type="text" required placeholder="Contoh: Reza Wirawan (Kelas XII.1)"
                   class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-white focus:border-brand-600 outline-none" />
               </div>
 
@@ -821,11 +839,9 @@
                 <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Jenis Surat (Pilih atau Tulis Manual)</label>
                 <select id="guest-jenis-select"
                   class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-white focus:border-brand-600 outline-none">
-                  <option value="Surat Keterangan Aktif Siswa">Surat Keterangan Aktif Siswa</option>
-                  <option value="Surat Keterangan Berkelakuan Baik">Surat Keterangan Berkelakuan Baik</option>
-                  <option value="Surat Rekomendasi Beasiswa / Lomba">Surat Rekomendasi Beasiswa / Lomba</option>
-                  <option value="Surat Mutasi / Pindah Sekolah">Surat Mutasi / Pindah Sekolah</option>
-                  <option value="Legalisir Ijazah / Rapor">Legalisir Ijazah / Rapor</option>
+                  <option value="Surat Keterangan Kegiatan Murid">Surat Keterangan Kegiatan Murid</option>
+                  <option value="Surat Rekomendasi">Surat Rekomendasi</option>
+                  <option value="Surat Tugas">Surat Tugas</option>
                   <option value="__MANUAL__">-- Lainnya (Tulis Manual) --</option>
                 </select>
                 <input id="guest-jenis-manual" type="text" placeholder="Ketik jenis surat yang dibutuhkan..."
@@ -887,7 +903,7 @@
       </div>
 
       <div class="text-center text-xs text-blue-100/90 pt-1">
-        &copy; <span id="footer-year"></span> SMA Negeri 38 Jakarta. All rights reserved.
+        &copy; <span id="footer-year"></span> | SMA Negeri 38 Jakarta. All rights reserved.
       </div>
     </div>
   </section>
@@ -1016,7 +1032,7 @@
               <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white leading-tight truncate">Dashboard</h2>
               <span id="preview-badge-top" class="hidden rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-2.5 py-0.5 text-[10px] font-extrabold">PREVIEW</span>
             </div>
-            <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 truncate">Sistem Informasi Persuratan, Arsip, dan Data Umum</p>
+            <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 truncate">Sistem Arsip Digital SMA Negeri 38 Jakarta</p>
           </div>
         </div>
 
@@ -1071,7 +1087,7 @@
           <div class="shrink-0 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#EBF3FF] via-[#F3F8FF] to-[#DBEAFE] dark:from-slate-800 dark:via-slate-800 dark:to-brand-800/40 border border-blue-100 dark:border-slate-700 px-5 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-soft">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-lg sm:text-xl font-extrabold text-brand-700 dark:text-white tracking-tight leading-tight">Selamat Datang, Admin Tata Usaha SMAN 38 Jakarta 👋</h3>
+                <h3 class="text-lg sm:text-xl font-extrabold text-brand-700 dark:text-white tracking-tight leading-tight">Selamat Datang, Admin Tata Usaha SMAN 38 Jakarta</h3>
               </div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 truncate">
                 Pantau seluruh arsip persuratan, agenda sekolah, layanan tamu dan data kepegawaian secara real-time.
@@ -1472,12 +1488,12 @@
 
   // PASTE FIREBASE CONFIG ANDA DI SINI
   const firebaseConfig = {
-  apiKey: "AIzaSyCeedO8C5KbAjP0ggWOmDJvaAaXBMJhBGE",
-  authDomain: "sipadu-18db7.firebaseapp.com",
-  projectId: "sipadu-18db7",
-  storageBucket: "sipadu-18db7.firebasestorage.app",
-  messagingSenderId: "1079168359122",
-  appId: "1:1079168359122:web:b1f80f8e16b90c5069eb0b"
+    apiKey: "AIzaSyCeedO8C5KbAjP0ggWOmDJvaAaXBMJhBGE",
+    authDomain: "sipadu-18db7.firebaseapp.com",
+    projectId: "sipadu-18db7",
+    storageBucket: "sipadu-18db7.firebasestorage.app",
+    messagingSenderId: "1079168359122",
+    appId: "1:1079168359122:web:b1f80f8e16b90c5069eb0b"
   };
 
   // KONFIGURASI LOGO LOKAL (Ganti dengan path file logo Anda, misal: 'logo png samping.png' atau 'assets/logo.png')
@@ -1536,8 +1552,8 @@
     'arsip-umum': ['11%', '13%', '11%', '15%', '19%', '11%', '8%', '12%'],
     'sop': ['12%', '16%', '10%', '10%', '10%', '24%', '7%', '11%'],
     'layanan-tamu': ['15%', '14%', '13%', '22%', '10%', '10%', '16%'],
-    'kode-klasifikasi': ['18%', '34%', '34%', '14%'],
-    'jenis-surat': ['16%', '32%', '38%', '14%'],
+    'kode-klasifikasi': ['16%', '34%', '36%', '14%'],
+    'jenis-surat': ['16%', '34%', '36%', '14%'],
     'duk-pegawai': ['6%', '18%', '10%', '11%', '14%', '12%', '9.5%', '9%', '10.5%']
   };
 
@@ -1564,6 +1580,11 @@
     lastCreatedTicketCode: '',
     dukRekapCollapsed: false,
     tableRenderId: 0,
+    suppressTableBodyAnim: false,
+    dukReorderSyncTimer: null,
+    dukReorderInFlight: false,
+    dukPendingDirtyIds: new Set(),
+    dukSuppressSnapshotUntil: 0,
     unsubscribers: [],
     data: {
       surat_masuk: [],
@@ -1583,6 +1604,7 @@
   // Referensi Firebase Dinamis (diisi HANYA ketika IS_PREVIEW === false)
   const fb = {
     ready: false,
+    app: null,
     auth: null,
     db: null,
     storage: null,
@@ -2097,6 +2119,7 @@
         import('https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js')
       ]);
       const app = appMod.initializeApp(firebaseConfig);
+      fb.app = app;
       fb.auth = authMod.getAuth(app);
       fb.db = dbMod.getFirestore(app);
       fb.storage = stMod.getStorage(app);
@@ -2129,10 +2152,17 @@
     ALL_COLLECTIONS.forEach((colName) => {
       try {
         const unsub = onSnapshot(collection(fb.db, colName), (snap) => {
+          // Hindari overwrite urutan DUK saat perubahan baris sedang diproses atau baru saja dikirim
+          if (
+            colName === 'daftar_urut_kepegawaian' &&
+            (state.dukReorderSyncTimer || state.dukReorderInFlight || Date.now() < state.dukSuppressSnapshotUntil)
+          ) {
+            return;
+          }
           state.data[colName] = snap.docs
             .map(d => ({ id: d.id, ...d.data() }))
             .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          refreshAllViews();
+          refreshAllViews(colName);
         }, (err) => {
           console.error(`Error listener ${colName}:`, err);
         });
@@ -2144,21 +2174,131 @@
   }
 
   // =========================================================================
-  // DATA ACCESS LAYER (DUAL-MODE CRUD + UPLOAD STORAGE)
+  // DATA ACCESS LAYER (DUAL-MODE CRUD + UPLOAD STORAGE & FALLBACK AMAN)
   // =========================================================================
+  function dataUrlToBlob(dataUrl) {
+    const [header, base64] = String(dataUrl || '').split(',');
+    const mimeMatch = header.match(/data:([^;]+);/i);
+    const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+    const binary = atob(base64 || '');
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Gagal membaca file yang dipilih.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressImageToDataUrl(file, maxLength = 940000) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        try {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          const maxDim = 1600;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.max(1, Math.round(w * ratio));
+            h = Math.max(1, Math.round(h * ratio));
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(objUrl);
+
+          let quality = 0.82;
+          let out = canvas.toDataURL('image/jpeg', quality);
+          while (out.length > maxLength && quality > 0.35) {
+            quality -= 0.12;
+            out = canvas.toDataURL('image/jpeg', quality);
+          }
+          resolve(out);
+        } catch (err) {
+          URL.revokeObjectURL(objUrl);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        reject(new Error('Gagal memproses kompresi gambar.'));
+      };
+      img.src = objUrl;
+    });
+  }
+
+  async function tryFirebaseStorageUpload(storageInstance, file, folderName) {
+    const safeName = `${Date.now()}_${file.name.replace(/[^\w.\-()]+/g, '_')}`;
+    const fileRef = fb.modStorage.ref(storageInstance, `${folderName}/${safeName}`);
+    const metadata = { contentType: file.type || 'application/octet-stream' };
+    await fb.modStorage.uploadBytes(fileRef, file, metadata);
+    const url = await fb.modStorage.getDownloadURL(fileRef);
+    return { fileName: file.name, fileUrl: url, storageMode: 'storage' };
+  }
+
   async function uploadFileIfAny(file, folderName) {
     if (!file || !file.name) return null;
     if (IS_PREVIEW) {
       const url = URL.createObjectURL(file);
       sampleBlobUrls.push(url);
-      return { fileName: file.name, fileUrl: url };
+      return { fileName: file.name, fileUrl: url, storageMode: 'preview' };
     }
-    if (!fb.ready) throw new Error('Firebase Storage belum siap.');
-    const safeName = `${Date.now()}_${file.name.replace(/[^\w.\-()]+/g, '_')}`;
-    const fileRef = fb.modStorage.ref(fb.storage, `${folderName}/${safeName}`);
-    await fb.modStorage.uploadBytes(fileRef, file);
-    const url = await fb.modStorage.getDownloadURL(fileRef);
-    return { fileName: file.name, fileUrl: url };
+    if (!fb.ready) throw new Error('Firebase belum siap.');
+
+    let storageError = null;
+    try {
+      return await tryFirebaseStorageUpload(fb.storage, file, folderName);
+    } catch (err) {
+      storageError = err;
+      // Coba domain bucket alternatif (.appspot.com <-> .firebasestorage.app) bila terjadi storage/unknown
+      const bucket = String(firebaseConfig?.storageBucket || '').trim().replace(/^gs:\/\//i, '');
+      let altBucket = '';
+      if (bucket.endsWith('.appspot.com')) {
+        altBucket = `gs://${bucket.replace(/\.appspot\.com$/, '.firebasestorage.app')}`;
+      } else if (bucket.endsWith('.firebasestorage.app')) {
+        altBucket = `gs://${bucket.replace(/\.firebasestorage\.app$/, '.appspot.com')}`;
+      }
+      if (altBucket && fb.app) {
+        try {
+          const altStorage = fb.modStorage.getStorage(fb.app, altBucket);
+          return await tryFirebaseStorageUpload(altStorage, file, folderName);
+        } catch (altErr) {
+          storageError = altErr;
+        }
+      }
+    }
+
+    // Fallback otomatis ke penyimpanan langsung Firestore saat Firebase Storage tidak aktif / storage/unknown
+    const MAX_DATAURL_LEN = 940000; // ~700 KB ukuran file asli, aman di bawah batas 1 MB dokumen Firestore
+    try {
+      let dataUrl = '';
+      if (file.type && file.type.startsWith('image/') && file.size > 650000) {
+        dataUrl = await compressImageToDataUrl(file, MAX_DATAURL_LEN);
+      } else if (file.size <= 716800) {
+        dataUrl = await readFileAsDataUrl(file);
+      }
+      if (dataUrl && dataUrl.length <= MAX_DATAURL_LEN) {
+        return { fileName: file.name, fileUrl: dataUrl, storageMode: 'firestore' };
+      }
+    } catch (_) {}
+
+    const sizeKB = Math.round(file.size / 1024);
+    const errCode = storageError?.code || 'storage/unknown';
+    throw new Error(
+      `Upload ke Firebase Storage gagal (${errCode}) dan ukuran file (${sizeKB} KB) melebihi batas simpan langsung 700 KB. ` +
+      `Solusi: perkecil file menjadi ≤ 700 KB, tempel tautan file (Google Drive) pada kolom Link File, atau pastikan Firebase Storage & storageBucket sudah aktif di Firebase Console.`
+    );
   }
 
   async function saveRecord(colName, payload, editId = null) {
@@ -2657,16 +2797,211 @@
   // =========================================================================
   // DASHBOARD: KPI, GRAFIK MULTI-TAHUN, KALENDER, AKTIVITAS, NOTIFIKASI
   // =========================================================================
-  function refreshAllViews() {
+  function refreshAllViews(changedCol = null) {
     updateKPIs();
     renderNotifications();
     if ($('#admin-layout').classList.contains('hidden')) return;
     if (state.currentNav === 'dashboard') {
       renderDashboardAll();
     } else if (MODULE_META[state.currentNav]) {
-      if (state.currentNav === 'duk-pegawai') renderDukRekap();
+      const activeCol = MODULE_META[state.currentNav].col;
+      const isRelatedMaster = state.currentNav === 'surat-keluar' && (changedCol === 'kode_klasifikasi' || changedCol === 'jenis_surat');
+      if (changedCol && changedCol !== activeCol && !isRelatedMaster) return;
+
+      if (state.currentNav === 'duk-pegawai') {
+        renderDukRekap();
+        if (state.dt) {
+          const curPage = state.dt.page.info()?.page || 0;
+          updateDukTableInPlace(curPage);
+          return;
+        }
+      }
       renderModuleTable(state.currentNav);
     }
+  }
+  function buildDukTableBodyHtml(rows) {
+    return rows.map((r, idx) => {
+      const calc = calcAgeAndRetirement(r.tanggalLahir, r.kategoriStatus);
+      const isFirst = idx === 0;
+      const isLast = idx === rows.length - 1;
+      const eduDetail = [r.universitas, r.tahunLulus ? `(${r.tahunLulus})` : ''].filter(Boolean).join(' ');
+      return `
+        <tr data-row-id="${escapeHtml(r.id)}">
+          <td class="!text-center !px-1">
+            <div class="flex flex-col items-center justify-center gap-1">
+              <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300">${idx + 1}</span>
+              <div class="flex items-center justify-center gap-0.5">
+                <button type="button" data-action="move-up" data-id="${escapeHtml(r.id)}" ${isFirst ? 'disabled' : ''} title="Pindah ke Atas"
+                  class="h-[22px] w-[22px] rounded-md border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-brand-600 dark:text-blue-400 hover:bg-brand-600 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition text-[9.5px] flex items-center justify-center">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+                <button type="button" data-action="move-down" data-id="${escapeHtml(r.id)}" ${isLast ? 'disabled' : ''} title="Pindah ke Bawah"
+                  class="h-[22px] w-[22px] rounded-md border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-brand-600 dark:text-blue-400 hover:bg-brand-600 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition text-[9.5px] flex items-center justify-center">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="font-bold text-slate-800 dark:text-white leading-snug">${escapeHtml(r.nama || '-')}</div>
+            <div class="text-[10.5px] text-slate-500 dark:text-slate-300 mt-0.5">NIP/NIPPPK/NIKKI: <span class="font-semibold">${escapeHtml(r.nip || '-')}</span></div>
+            <div class="text-[10px] text-slate-400">NUPTK: ${escapeHtml(r.nuptk || '-')} • NRK: ${escapeHtml(r.nrk || '-')}</div>
+          </td>
+          <td class="text-center text-[11px]">
+            <div class="font-bold">${escapeHtml(r.pangkatGol || '-')}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">TMT: ${escapeHtml(r.tmtGol || '-')}</div>
+          </td>
+          <td><div class="text-[11px] font-medium leading-snug">${escapeHtml(r.jabatan || '-')}</div></td>
+          <td class="text-[11px]">
+            <div class="font-bold leading-snug">${escapeHtml(r.jenjang || '-')}${r.jurusan ? ` — ${escapeHtml(r.jurusan)}` : ''}</div>
+            <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${escapeHtml(eduDetail || '-')}</div>
+          </td>
+          <td class="text-[11px]">
+            <div class="font-medium leading-snug">${escapeHtml(r.tempatLahir || '-')}, ${escapeHtml(r.tanggalLahir || '-')}</div>
+            <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(r.jenisKelamin || '-')} • ${escapeHtml(r.agama || '-')}</div>
+          </td>
+          <td class="text-center">
+            <div class="text-[10.5px] font-bold text-slate-700 dark:text-slate-200 leading-snug">${escapeHtml(r.kategoriStatus || '-')}</div>
+            <span class="inline-block rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 text-[10px] font-extrabold mt-1">${escapeHtml(r.statusKepegawaian || '-')}</span>
+          </td>
+          <td class="text-center text-[11px]">
+            <div class="font-extrabold text-brand-700 dark:text-blue-300">${escapeHtml(calc.usiaLabel)}</div>
+            <div class="text-[10.5px] text-rose-600 dark:text-rose-400 font-semibold mt-0.5">${escapeHtml(calc.pensiunLabel)}</div>
+            <div class="text-[9.5px] text-slate-400">BUP ${calc.bup} Thn</div>
+          </td>
+          <td class="text-center !px-1">
+            <div class="flex items-center justify-center gap-1 whitespace-nowrap">
+              <button type="button" data-action="detail" data-type="duk-pegawai" data-id="${escapeHtml(r.id)}" class="h-7 w-7 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 hover:bg-blue-600 hover:text-white transition text-xs" title="Lihat Detail"><i class="fa-solid fa-eye"></i></button>
+              <button type="button" data-action="edit" data-type="duk-pegawai" data-id="${escapeHtml(r.id)}" class="h-7 w-7 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 hover:bg-amber-500 hover:text-white transition text-xs" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button type="button" data-action="delete" data-col="daftar_urut_kepegawaian" data-id="${escapeHtml(r.id)}" class="h-7 w-7 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 hover:bg-rose-500 hover:text-white transition text-xs" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+
+  function highlightDukRow(id) {
+    if (!id) return;
+    requestAnimationFrame(() => {
+      const movedTr = document.querySelector(`#dynamic-table-body tr[data-row-id="${CSS.escape(id)}"]`);
+      if (movedTr) {
+        movedTr.classList.remove('duk-row-moved');
+        void movedTr.offsetWidth;
+        movedTr.classList.add('duk-row-moved');
+      }
+    });
+  }
+
+  function updateDukTableInPlace(targetPage, highlightId = '') {
+    if (!state.dt) {
+      renderModuleTable('duk-pegawai', { targetPage, highlightId });
+      return;
+    }
+    const updatedRows = getFilteredRows('duk-pegawai');
+    const tmpTbody = document.createElement('tbody');
+    tmpTbody.innerHTML = buildDukTableBodyHtml(updatedRows);
+    const newTrs = Array.from(tmpTbody.children);
+
+    // Perbarui isi DataTable secara langsung tanpa menghancurkan tabel atau mereset ke halaman awal
+    state.suppressTableBodyAnim = true;
+    state.dt.clear();
+    if (newTrs.length) state.dt.rows.add(newTrs);
+    state.dt.draw(false);
+
+    const info = state.dt.page.info();
+    const maxPageIdx = Math.max(0, (info.pages || 1) - 1);
+    const safePage = Math.min(Math.max(0, targetPage), maxPageIdx);
+    if (info.page !== safePage) {
+      state.dt.page(safePage).draw('page');
+    }
+    state.suppressTableBodyAnim = false;
+    syncPaginationJumpControls(true);
+    highlightDukRow(highlightId);
+  }
+
+  function scheduleDukOrderSync() {
+    if (IS_PREVIEW || !fb.ready) return;
+    if (state.dukReorderSyncTimer) clearTimeout(state.dukReorderSyncTimer);
+    state.dukReorderSyncTimer = setTimeout(async () => {
+      state.dukReorderSyncTimer = null;
+      const dirtyIds = Array.from(state.dukPendingDirtyIds);
+      if (!dirtyIds.length) return;
+      state.dukPendingDirtyIds.clear();
+      state.dukReorderInFlight = true;
+      try {
+        const byId = new Map((state.data.daftar_urut_kepegawaian || []).map(r => [r.id, r]));
+        const batch = fb.modDb.writeBatch(fb.db);
+        const now = Date.now();
+        let count = 0;
+        dirtyIds.forEach(docId => {
+          const item = byId.get(docId);
+          if (item) {
+            batch.update(fb.modDb.doc(fb.db, 'daftar_urut_kepegawaian', docId), {
+              sortOrder: item.sortOrder,
+              updatedAt: now
+            });
+            count++;
+          }
+        });
+        if (count > 0) await batch.commit();
+        state.dukSuppressSnapshotUntil = Date.now() + 900;
+        toast('Urutan DUK tersimpan.');
+      } catch (err) {
+        console.error('Gagal mengubah urutan DUK:', err);
+        Swal.fire('Gagal Mengubah Urutan', err.message || 'Terjadi kendala saat menyimpan urutan.', 'error');
+      } finally {
+        state.dukReorderInFlight = false;
+        if (state.dukPendingDirtyIds.size > 0) scheduleDukOrderSync();
+      }
+    }, 350);
+  }
+
+  async function moveDukRow(id, direction) {
+    const allOrdered = [...(state.data.daftar_urut_kepegawaian || [])].sort((a, b) => {
+      const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : Number.MAX_SAFE_INTEGER;
+      const ob = Number.isFinite(Number(b.sortOrder)) ? Number(b.sortOrder) : Number.MAX_SAFE_INTEGER;
+      if (oa !== ob) return oa - ob;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+
+    // Normalisasi sortOrder jika ada data lama yang belum memiliki sortOrder
+    const needsNormalize = allOrdered.some((r, idx) => Number(r.sortOrder) !== idx + 1);
+    allOrdered.forEach((r, idx) => { r.sortOrder = idx + 1; });
+
+    const visibleRows = getFilteredRows('duk-pegawai');
+    let visibleIds = visibleRows.map(r => r.id);
+    if (state.dt) {
+      const dtNodes = state.dt.rows({ search: 'applied', order: 'applied' }).nodes().toArray();
+      const extracted = dtNodes.map(tr => tr.getAttribute('data-row-id')).filter(Boolean);
+      if (extracted.length) visibleIds = extracted;
+    }
+
+    const visIdx = visibleIds.indexOf(id);
+    const targetVisIdx = visIdx + direction;
+    if (visIdx < 0 || targetVisIdx < 0 || targetVisIdx >= visibleIds.length) return;
+
+    const currentItem = allOrdered.find(r => r.id === visibleIds[visIdx]);
+    const swapItem = allOrdered.find(r => r.id === visibleIds[targetVisIdx]);
+    if (!currentItem || !swapItem) return;
+
+    const tmpOrder = currentItem.sortOrder;
+    currentItem.sortOrder = swapItem.sortOrder;
+    swapItem.sortOrder = tmpOrder;
+
+    // Pertahankan halaman aktif (atau ikuti baris ke halaman sebelah bila melewati batas halaman, tanpa reset ke halaman 1)
+    const pageLen = state.dt ? state.dt.page.len() : calculateOptimalPageLength('duk-pegawai');
+    const targetPage = Math.floor(targetVisIdx / Math.max(1, pageLen));
+
+    state.data.daftar_urut_kepegawaian = allOrdered;
+    updateDukTableInPlace(targetPage, id);
+
+    if (IS_PREVIEW) return;
+    if (!fb.ready) return;
+
+    // Sinkronisasi ke Firestore secara non-blocking & tergabung agar bisa klik berulang kali dengan cepat
+    const toSync = needsNormalize ? allOrdered : [currentItem, swapItem];
+    toSync.forEach(item => state.dukPendingDirtyIds.add(item.id));
+    scheduleDukOrderSync();
   }
 
   function updateKPIs() {
@@ -2675,21 +3010,22 @@
     if ($('#kpi-surat-keputusan')) $('#kpi-surat-keputusan').textContent = String(state.data.surat_keputusan.length);
     if ($('#kpi-arsip-umum')) $('#kpi-arsip-umum').textContent = String(state.data.arsip_umum.length);
 
-    const pending = state.data.permintaan_surat.filter(g => g.status !== 'Selesai').length;
-    if ($('#quick-guest-pending')) $('#quick-guest-pending').textContent = `${pending} Permintaan`;
+    const pendingGuest = state.data.permintaan_surat.filter(g => g.status !== 'Selesai').length;
+    if ($('#quick-guest-pending')) {
+      $('#quick-guest-pending').textContent = `${pendingGuest} Permintaan`;
+    }
 
     const sideBadge = $('#sidebar-guest-badge');
+    if (sideBadge) {
+      sideBadge.textContent = String(pendingGuest);
+      sideBadge.classList.toggle('hidden', pendingGuest === 0);
+    }
+
     const bellBadge = $('#notif-bell-badge');
-    if (pending > 0) {
-      sideBadge.textContent = String(pending);
-      sideBadge.classList.remove('hidden');
-      bellBadge.textContent = String(pending);
-      bellBadge.classList.remove('hidden');
-      bellBadge.classList.add('flex');
-    } else {
-      sideBadge.classList.add('hidden');
-      bellBadge.classList.add('hidden');
-      bellBadge.classList.remove('flex');
+    if (bellBadge) {
+      bellBadge.textContent = String(pendingGuest);
+      bellBadge.classList.toggle('hidden', pendingGuest === 0);
+      bellBadge.classList.toggle('flex', pendingGuest > 0);
     }
   }
 
@@ -3212,63 +3548,6 @@
     return `<span class="inline-block rounded-lg px-2 py-0.5 text-[10.5px] font-bold leading-snug ${cls}">${escapeHtml(b)}</span>`;
   }
 
-  async function moveDukRow(id, direction) {
-    const allOrdered = [...(state.data.daftar_urut_kepegawaian || [])].sort((a, b) => {
-      const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : Number.MAX_SAFE_INTEGER;
-      const ob = Number.isFinite(Number(b.sortOrder)) ? Number(b.sortOrder) : Number.MAX_SAFE_INTEGER;
-      if (oa !== ob) return oa - ob;
-      return (a.createdAt || 0) - (b.createdAt || 0);
-    });
-
-    // Normalisasi sortOrder jika ada data lama yang belum memiliki sortOrder
-    const needsNormalize = allOrdered.some((r, idx) => Number(r.sortOrder) !== idx + 1);
-    allOrdered.forEach((r, idx) => { r.sortOrder = idx + 1; });
-
-    const visibleRows = getFilteredRows('duk-pegawai');
-    const visIdx = visibleRows.findIndex(r => r.id === id);
-    const targetVisIdx = visIdx + direction;
-    if (visIdx < 0 || targetVisIdx < 0 || targetVisIdx >= visibleRows.length) return;
-
-    const currentItem = allOrdered.find(r => r.id === visibleRows[visIdx].id);
-    const swapItem = allOrdered.find(r => r.id === visibleRows[targetVisIdx].id);
-    if (!currentItem || !swapItem) return;
-
-    const tmpOrder = currentItem.sortOrder;
-    currentItem.sortOrder = swapItem.sortOrder;
-    swapItem.sortOrder = tmpOrder;
-
-    const pageLen = state.dt ? state.dt.page.len() : calculateOptimalPageLength('duk-pegawai');
-    const targetPage = Math.floor(targetVisIdx / Math.max(1, pageLen));
-
-    if (IS_PREVIEW) {
-      state.data.daftar_urut_kepegawaian = allOrdered;
-      renderModuleTable('duk-pegawai', { targetPage, highlightId: id });
-      toast(direction < 0 ? 'Baris DUK dipindahkan ke atas.' : 'Baris DUK dipindahkan ke bawah.');
-      return;
-    }
-
-    if (!fb.ready) return;
-    showLoader('Menyimpan urutan DUK...');
-    try {
-      const batch = fb.modDb.writeBatch(fb.db);
-      const toUpdate = needsNormalize ? allOrdered : [currentItem, swapItem];
-      toUpdate.forEach(item => {
-        batch.update(fb.modDb.doc(fb.db, 'daftar_urut_kepegawaian', item.id), {
-          sortOrder: item.sortOrder,
-          updatedAt: Date.now()
-        });
-      });
-      await batch.commit();
-      hideLoader();
-      renderModuleTable('duk-pegawai', { targetPage, highlightId: id });
-      toast(direction < 0 ? 'Baris DUK dipindahkan ke atas.' : 'Baris DUK dipindahkan ke bawah.');
-    } catch (err) {
-      hideLoader();
-      console.error('Gagal mengubah urutan DUK:', err);
-      Swal.fire('Gagal Mengubah Urutan', err.message || 'Terjadi kendala saat menyimpan urutan.', 'error');
-    }
-  }
-
   function renderFileBtn(url, name) {
     const safeUrl = sanitizeUrl(url);
     if (!safeUrl) return `<span class="text-[11px] text-slate-400">-</span>`;
@@ -3295,6 +3574,12 @@
     const available = scrollBox && scrollBox.clientHeight > 120
       ? scrollBox.clientHeight
       : (cardBox ? cardBox.clientHeight - 76 : Math.max(320, window.innerHeight - 260));
+    if (navKey === 'kode-klasifikasi' || navKey === 'jenis-surat') {
+      // Baris seragam 48px + header 40px agar ukuran & jumlah baris identik di menu Klasifikasi dan Jenis Surat
+      const fixedHeaderH = 42;
+      const fixedRowH = 48;
+      return Math.max(4, Math.min(40, Math.floor((available - fixedHeaderH - 6) / fixedRowH)));
+    }
     const headerH = navKey === 'duk-pegawai' ? 44 : 38;
     // Estimasi awal sedikit longgar agar fitTableToViewport dapat mengukur tinggi baris aktual hingga penuh ke bawah tanpa terpotong
     const minRowH = navKey === 'duk-pegawai' ? 50 : 32;
@@ -3391,8 +3676,10 @@
 
     const scrollContainer = $('#module-table-scroll');
     const isDuk = navKey === 'duk-pegawai';
+    const isMasterUniform = navKey === 'kode-klasifikasi' || navKey === 'jenis-surat';
+    const tableExtraCls = isDuk ? 'table-duk' : (isMasterUniform ? 'table-master-uniform' : '');
     scrollContainer.innerHTML = `
-      <table id="dynamic-data-table" class="w-full text-left ${isDuk ? 'table-duk' : ''}">
+      <table id="dynamic-data-table" class="w-full text-left ${tableExtraCls}">
         <colgroup id="dynamic-table-colgroup"></colgroup>
         <thead id="dynamic-table-head"></thead>
         <tbody id="dynamic-table-body"></tbody>
@@ -3581,64 +3868,7 @@
         </tr>`).join('');
     } else if (navKey === 'duk-pegawai') {
       headers = ['Urut', 'Nama & Identitas', 'Pangkat / Gol.', 'Jabatan / Mapel', 'Pendidikan', 'TTL & Keterangan', 'Status PTK', 'Usia & Pensiun', 'Aksi'];
-      bodyHtml = rows.map((r, idx) => {
-        const calc = calcAgeAndRetirement(r.tanggalLahir, r.kategoriStatus);
-        const isFirst = idx === 0;
-        const isLast = idx === rows.length - 1;
-        const eduDetail = [r.universitas, r.tahunLulus ? `(${r.tahunLulus})` : ''].filter(Boolean).join(' ');
-        return `
-          <tr data-row-id="${escapeHtml(r.id)}">
-            <td class="!text-center !px-1">
-              <div class="flex flex-col items-center justify-center gap-1">
-                <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300">${idx + 1}</span>
-                <div class="flex items-center justify-center gap-0.5">
-                  <button type="button" data-action="move-up" data-id="${escapeHtml(r.id)}" ${isFirst ? 'disabled' : ''} title="Pindah ke Atas"
-                    class="h-[22px] w-[22px] rounded-md border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-brand-600 dark:text-blue-400 hover:bg-brand-600 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition text-[9.5px] flex items-center justify-center">
-                    <i class="fa-solid fa-arrow-up"></i>
-                  </button>
-                  <button type="button" data-action="move-down" data-id="${escapeHtml(r.id)}" ${isLast ? 'disabled' : ''} title="Pindah ke Bawah"
-                    class="h-[22px] w-[22px] rounded-md border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-brand-600 dark:text-blue-400 hover:bg-brand-600 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition text-[9.5px] flex items-center justify-center">
-                    <i class="fa-solid fa-arrow-down"></i>
-                  </button>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div class="font-bold text-slate-800 dark:text-white leading-snug">${escapeHtml(r.nama || '-')}</div>
-              <div class="text-[10.5px] text-slate-500 dark:text-slate-300 mt-0.5">NIP/NIPPPK/NIKKI: <span class="font-semibold">${escapeHtml(r.nip || '-')}</span></div>
-              <div class="text-[10px] text-slate-400">NUPTK: ${escapeHtml(r.nuptk || '-')} • NRK: ${escapeHtml(r.nrk || '-')}</div>
-            </td>
-            <td class="text-center text-[11px]">
-              <div class="font-bold">${escapeHtml(r.pangkatGol || '-')}</div>
-              <div class="text-[10px] text-slate-400 mt-0.5">TMT: ${escapeHtml(r.tmtGol || '-')}</div>
-            </td>
-            <td><div class="text-[11px] font-medium leading-snug">${escapeHtml(r.jabatan || '-')}</div></td>
-            <td class="text-[11px]">
-              <div class="font-bold leading-snug">${escapeHtml(r.jenjang || '-')}${r.jurusan ? ` — ${escapeHtml(r.jurusan)}` : ''}</div>
-              <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${escapeHtml(eduDetail || '-')}</div>
-            </td>
-            <td class="text-[11px]">
-              <div class="font-medium leading-snug">${escapeHtml(r.tempatLahir || '-')}, ${escapeHtml(r.tanggalLahir || '-')}</div>
-              <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(r.jenisKelamin || '-')} • ${escapeHtml(r.agama || '-')}</div>
-            </td>
-            <td class="text-center">
-              <div class="text-[10.5px] font-bold text-slate-700 dark:text-slate-200 leading-snug">${escapeHtml(r.kategoriStatus || '-')}</div>
-              <span class="inline-block rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 text-[10px] font-extrabold mt-1">${escapeHtml(r.statusKepegawaian || '-')}</span>
-            </td>
-            <td class="text-center text-[11px]">
-              <div class="font-extrabold text-brand-700 dark:text-blue-300">${escapeHtml(calc.usiaLabel)}</div>
-              <div class="text-[10.5px] text-rose-600 dark:text-rose-400 font-semibold mt-0.5">${escapeHtml(calc.pensiunLabel)}</div>
-              <div class="text-[9.5px] text-slate-400">BUP ${calc.bup} Thn</div>
-            </td>
-            <td class="text-center !px-1">
-              <div class="flex items-center justify-center gap-1 whitespace-nowrap">
-                <button type="button" data-action="detail" data-type="duk-pegawai" data-id="${escapeHtml(r.id)}" class="h-7 w-7 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 hover:bg-blue-600 hover:text-white transition text-xs" title="Lihat Detail"><i class="fa-solid fa-eye"></i></button>
-                <button type="button" data-action="edit" data-type="duk-pegawai" data-id="${escapeHtml(r.id)}" class="h-7 w-7 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 hover:bg-amber-500 hover:text-white transition text-xs" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button type="button" data-action="delete" data-col="daftar_urut_kepegawaian" data-id="${escapeHtml(r.id)}" class="h-7 w-7 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 hover:bg-rose-500 hover:text-white transition text-xs" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
-              </div>
-            </td>
-          </tr>`;
-      }).join('');
+      bodyHtml = buildDukTableBodyHtml(rows);
     }
 
     $('#dynamic-table-head').innerHTML = `<tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>`;
@@ -3672,7 +3902,7 @@
         drawCallback: () => {
           syncPaginationJumpControls();
           const tbody = $('#dynamic-table-body');
-          if (tbody) {
+          if (tbody && !state.suppressTableBodyAnim) {
             tbody.classList.remove('table-body-enter');
             void tbody.offsetWidth;
             tbody.classList.add('table-body-enter');
@@ -3716,14 +3946,7 @@
       syncPaginationJumpControls(true);
       requestAnimationFrame(() => {
         fitTableToViewport(navKey, renderId, 0, true);
-        if (opts.highlightId) {
-          const movedTr = document.querySelector(`#dynamic-table-body tr[data-row-id="${CSS.escape(opts.highlightId)}"]`);
-          if (movedTr) {
-            movedTr.classList.remove('duk-row-moved');
-            void movedTr.offsetWidth;
-            movedTr.classList.add('duk-row-moved');
-          }
-        }
+        if (opts.highlightId) highlightDukRow(opts.highlightId);
       });
     }
   }
@@ -4037,7 +4260,7 @@
           doc.setTextColor(100, 116, 139);
           doc.setDrawColor(226, 232, 240);
           doc.line(10, pageH - 11, pageW - 10, pageH - 11);
-          doc.text(`E-Arsip SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 10, pageH - 6.8);
+          doc.text(`SIPADU SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 10, pageH - 6.8);
           doc.text(`Halaman ${i} dari ${totalPages}`, pageW - 10, pageH - 6.8, { align: 'right' });
         }
 
@@ -4099,7 +4322,7 @@
 
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text(`E-Arsip SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 16, pageH - 10);
+    doc.text(`SIPADU SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 16, pageH - 10);
     doc.text('Halaman 1 dari 1', pageW - 16, pageH - 10, { align: 'right' });
 
     doc.save(`Rekap_EArsip_SMAN38_${getLocalTodayISO()}.pdf`);
@@ -4509,7 +4732,12 @@
         <div>
           <label class="${lblCls}">Upload File Surat Hasil (Dapat Diunduh Tamu Saat Status Selesai)</label>
           <input name="fileUpload" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="${inpCls}" />
+          <p class="text-[10.5px] text-slate-400 mt-1">Jika Firebase Storage belum aktif, file ≤ 700 KB (atau gambar) otomatis tersimpan aman di database.</p>
           ${item.fileHasilName ? `<p class="text-[11px] text-emerald-600 mt-1">File hasil tersimpan: ${escapeHtml(item.fileHasilName)}</p>` : ''}
+        </div>
+        <div>
+          <label class="${lblCls}">Atau Tempel Link File Surat Hasil (Opsional — misal Google Drive untuk file besar)</label>
+          <input name="fileHasilLink" type="url" placeholder="https://drive.google.com/file/d/..." class="${inpCls}" />
         </div>`;
     } else if (type === 'kode-klasifikasi') {
       fields = `
@@ -4690,6 +4918,27 @@
   window.navigateTo = navigateTo;
 
   function bindEvents() {
+    // Handler unduh aman untuk file yang tersimpan sebagai Data URI (lintas browser & HP)
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="data:"]');
+      if (!link) return;
+      e.preventDefault();
+      try {
+        const blob = dataUrlToBlob(link.getAttribute('href'));
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = link.getAttribute('download') || 'dokumen';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      } catch (err) {
+        console.error('Gagal mengunduh file:', err);
+        Swal.fire('Gagal Mengunduh', 'File tidak dapat dibuka atau diunduh.', 'error');
+      }
+    });
+
     // Theme toggle (Login & Admin)
     $('#theme-toggle-login')?.addEventListener('click', () => applyTheme(!state.isDark));
     $('#theme-toggle-admin')?.addEventListener('click', () => applyTheme(!state.isDark));
@@ -5245,13 +5494,17 @@
       fd.forEach((v, k) => {
         if (k !== 'fileUpload') payload[k] = typeof v === 'string' ? v.trim() : v;
       });
+      const fileHasilLink = type === 'layanan-tamu' ? String(payload.fileHasilLink || '').trim() : '';
+      delete payload.fileHasilLink;
 
       showLoader('Menyimpan data...');
       try {
+        let usedFirestoreFileFallback = false;
         if (file) {
           const folder = STORAGE_FOLDER_MAP[type] || 'arsip_umum';
           const uploaded = await uploadFileIfAny(file, folder);
           if (uploaded) {
+            usedFirestoreFileFallback = uploaded.storageMode === 'firestore';
             if (type === 'layanan-tamu') {
               payload.fileHasilName = uploaded.fileName;
               payload.fileHasilUrl = uploaded.fileUrl;
@@ -5260,6 +5513,15 @@
               payload.fileUrl = uploaded.fileUrl;
             }
           }
+        } else if (type === 'layanan-tamu' && fileHasilLink) {
+          const safeLink = sanitizeUrl(fileHasilLink);
+          if (!safeLink || !/^https?:\/\//i.test(safeLink)) {
+            hideLoader();
+            Swal.fire('Link Tidak Valid', 'Pastikan tautan file dimulai dengan https:// atau http://.', 'warning');
+            return;
+          }
+          payload.fileHasilUrl = safeLink;
+          payload.fileHasilName = 'Tautan Surat Hasil';
         }
 
         await saveRecord(colName, payload, editId);
@@ -5280,7 +5542,11 @@
 
         hideLoader();
         closeModal();
-        toast(editId ? 'Data berhasil diperbarui!' : 'Data baru berhasil disimpan!');
+        toast(
+          usedFirestoreFileFallback
+            ? (editId ? 'Data & file berhasil disimpan ke database!' : 'Data baru & file berhasil disimpan!')
+            : (editId ? 'Data berhasil diperbarui!' : 'Data baru berhasil disimpan!')
+        );
       } catch (err) {
         hideLoader();
         console.error('Gagal simpan:', err);
