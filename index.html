@@ -752,7 +752,7 @@
           <div id="portal-panel-login">
             <div class="mb-6">
               <span class="inline-block rounded-lg bg-brand-50 dark:bg-brand-600/20 px-3 py-1 text-xs font-bold text-brand-600 dark:text-blue-300 mb-2">ADMIN AUTHENTICATION</span>
-              <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Selamat Datang Kembali</h3>
+              <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Selamat Datang</h3>
               <p class="text-sm text-slate-500 dark:text-slate-300 mt-1">Masuk menggunakan akun Administrator SMA Negeri 38 Jakarta.</p>
             </div>
 
@@ -839,9 +839,9 @@
                 <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Jenis Surat (Pilih atau Tulis Manual)</label>
                 <select id="guest-jenis-select"
                   class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-white focus:border-brand-600 outline-none">
-                  <option value="Surat Keterangan Kegiatan Murid">Surat Keterangan Kegiatan Murid</option>
-                  <option value="Surat Rekomendasi">Surat Rekomendasi</option>
-                  <option value="Surat Tugas">Surat Tugas</option>
+                  <option value="Surat Keterangan Aktif Siswa">Surat Keterangan Kegiatan Murid</option>
+                  <option value="Surat Keterangan Berkelakuan Baik">Surat Rekomendasi</option>
+                  <option value="Surat Rekomendasi Beasiswa / Lomba">Surat Tugas</option>
                   <option value="__MANUAL__">-- Lainnya (Tulis Manual) --</option>
                 </select>
                 <input id="guest-jenis-manual" type="text" placeholder="Ketik jenis surat yang dibutuhkan..."
@@ -903,7 +903,7 @@
       </div>
 
       <div class="text-center text-xs text-blue-100/90 pt-1">
-        &copy; <span id="footer-year"></span> | SMA Negeri 38 Jakarta. All rights reserved.
+        &copy; <span id="footer-year"></span> SMA Negeri 38 Jakarta. All rights reserved.
       </div>
     </div>
   </section>
@@ -1032,7 +1032,7 @@
               <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white leading-tight truncate">Dashboard</h2>
               <span id="preview-badge-top" class="hidden rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-2.5 py-0.5 text-[10px] font-extrabold">PREVIEW</span>
             </div>
-            <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 truncate">Sistem Arsip Digital SMA Negeri 38 Jakarta</p>
+            <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 truncate">Sistem Informasi Persuratan, Arsip, dan Data Umum</p>
           </div>
         </div>
 
@@ -1494,6 +1494,7 @@
     storageBucket: "sipadu-18db7.firebasestorage.app",
     messagingSenderId: "1079168359122",
     appId: "1:1079168359122:web:b1f80f8e16b90c5069eb0b"
+
   };
 
   // KONFIGURASI LOGO LOKAL (Ganti dengan path file logo Anda, misal: 'logo png samping.png' atau 'assets/logo.png')
@@ -1537,9 +1538,9 @@
     'surat-masuk': { title: 'Arsip Surat Masuk', sub: 'Kelola aktifitas seluruh surat masuk', col: 'surat_masuk' },
     'surat-keluar': { title: 'Arsip Surat Keluar', sub: 'Kelola aktifitas seluruh surat keluar', col: 'surat_keluar' },
     'surat-keputusan': { title: 'Arsip Surat Keputusan (SK)', sub: 'Dokumentasi Surat Keputusan Kepala Sekolah', col: 'surat_keputusan' },
-    'arsip-umum': { title: 'Arsip Umum Sekolah', sub: 'Penyimpanan dokumen umum, inventaris, laporan & ringkasan arsip', col: 'arsip_umum' },
-    'sop': { title: 'Arsip SOP (Standar Operasional Prosedur)', sub: 'Kelola Kode SOP, bidang kerja, tanggal pembuatan, revisi, pengesahan & filter bidang', col: 'sop' },
-    'layanan-tamu': { title: 'Layanan Permintaan Surat Tamu', sub: 'Verifikasi permintaan surat tamu, update status & upload file hasil', col: 'permintaan_surat' },
+    'arsip-umum': { title: 'Arsip Umum Sekolah', sub: 'Penyimpanan dokumen umum, inventaris, laporan dan ringkasan arsip', col: 'arsip_umum' },
+    'sop': { title: 'Arsip SOP (Standar Operasional Prosedur)', sub: 'Kelola Kode SOP, bidang kerja, tanggal pembuatan, revisi, pengesahan dan filter bidang', col: 'sop' },
+    'layanan-tamu': { title: 'Layanan Permintaan Surat Tamu', sub: 'Verifikasi permintaan surat tamu, update status dan upload file hasil', col: 'permintaan_surat' },
     'kode-klasifikasi': { title: 'Data Master: Kode Klasifikasi Surat', sub: 'Kelola kode klasifikasi yang langsung menjadi pilihan pada form Surat Keluar', col: 'kode_klasifikasi' },
     'jenis-surat': { title: 'Data Master: Jenis Surat', sub: 'Kelola daftar jenis surat yang langsung menjadi pilihan pada form Surat Keluar', col: 'jenis_surat' },
     'duk-pegawai': { title: 'Data Master: Daftar Urut Kepegawaian (PTK)', sub: 'Kelola Data Pendidik & Tenaga Kependidikan', col: 'daftar_urut_kepegawaian' }
@@ -1865,13 +1866,147 @@
   }
 
   // =========================================================================
-  // KALKULASI DUK PEGAWAI (USIA & PERKIRAAN PENSIUN OTOMATIS)
+  // PENGURUTAN FLEKSIBEL SURAT KEPUTUSAN (SK) & SOP
+  // (Nomor yang dilewati tidak tampil kosong & otomatis urut saat diinput)
   // =========================================================================
-  function calcAgeAndRetirement(tanggalLahir, kategoriStatus) {
-    const bup = kategoriStatus === 'Tenaga Kependidikan' ? 58 : 60;
-    if (!tanggalLahir) {
-      return { usia: null, usiaLabel: '-', bup, pensiunYear: null, pensiunLabel: `- (BUP ${bup} Thn)` };
+  function parseFlexibleDocSequence(rawNumber, fallbackYear = 0) {
+    const raw = String(rawNumber || '').trim();
+    if (!raw) {
+      return { year: fallbackYear || 0, hasSeq: false, seqNum: Number.MAX_SAFE_INTEGER, seqSuffix: '', raw: '' };
     }
+
+    const isYearOnly = (s) => /^(19|20)\d{2}$/.test(s);
+    const isSchoolToken = (s) => /^SMA[N]?[\s._-]*38$/i.test(s);
+    const isPlainSeq = (s) => /^\d{1,6}(?:[.\-][A-Za-z0-9]+|[A-Za-z]+)?$/.test(s) && !isYearOnly(s);
+
+    // Ekstrak tahun eksplisit dari nomor/kode (prioritas segmen paling kanan)
+    const rawParts = raw.split('/').map(s => s.trim()).filter(Boolean);
+    let explicitYear = 0;
+    for (let i = rawParts.length - 1; i >= 0; i--) {
+      if (isYearOnly(rawParts[i])) {
+        explicitYear = Number(rawParts[i]);
+        break;
+      }
+    }
+    if (!explicitYear) {
+      const mYear = raw.match(/(?:^|\D)((?:19|20)\d{2})(?:\D|$)/);
+      if (mYear) explicitYear = Number(mYear[1]);
+    }
+    const year = explicitYear || fallbackYear || 0;
+
+    // Bersihkan akhiran tahun (mis. "Tahun 2026" atau "-2026") agar tidak tertukar dengan nomor urut
+    const parts = rawParts
+      .filter(p => !isYearOnly(p))
+      .map(p => p
+        .replace(/\b(?:tahun|thn\.?)\s*(?:19|20)\d{2}\b/gi, '')
+        .replace(/[\s._-]+(?:19|20)\d{2}$/, '')
+        .trim()
+      )
+      .filter(Boolean);
+
+    let seqNum = Number.MAX_SAFE_INTEGER;
+    let seqSuffix = '';
+    let hasSeq = false;
+
+    const setFromPlain = (seg) => {
+      const m = seg.match(/^(\d{1,6})(.*)$/);
+      if (m && !isYearOnly(m[1])) {
+        seqNum = Number(m[1]);
+        seqSuffix = (m[2] || '').trim();
+        hasSeq = true;
+        return true;
+      }
+      return false;
+    };
+
+    const setFromPrefixed = (seg) => {
+      // Mendukung pola seperti SK-001, SK.005a, SOP-TU-002, SOP-KH-010.1, No. 007
+      const m = seg.match(/^(?:[A-Za-z]+[\s._-]+)+(\d{1,6})([A-Za-z]+|[.\-][A-Za-z0-9]+)?$/);
+      if (m && !isYearOnly(m[1])) {
+        seqNum = Number(m[1]);
+        seqSuffix = (m[2] || '').trim();
+        hasSeq = true;
+        return true;
+      }
+      return false;
+    };
+
+    // Jika diawali kode klasifikasi (mis. 422/005/SMAN38/2026 atau 421.3/005/...), segmen ke-2 adalah nomor urut
+    if (
+      parts.length >= 2 &&
+      isPlainSeq(parts[0]) &&
+      isPlainSeq(parts[1]) &&
+      !/^0/.test(parts[0]) &&
+      (/^\d{3}(?:\.\d+)?$/.test(parts[0]) || parts[0].includes('.'))
+    ) {
+      setFromPlain(parts[1]);
+    }
+
+    // Pindai segmen dari kiri ke kanan (lewati token nama sekolah seperti SMAN38)
+    if (!hasSeq) {
+      for (const seg of parts) {
+        if (isSchoolToken(seg)) continue;
+        if (isPlainSeq(seg) && setFromPlain(seg)) break;
+        if (setFromPrefixed(seg)) break;
+      }
+    }
+
+    // Fallback jika huruf & angka menempel tanpa pemisah (mis. SK005, SOP012)
+    if (!hasSeq) {
+      for (const seg of parts) {
+        if (isSchoolToken(seg)) continue;
+        const m = seg.match(/^[A-Za-z]+(\d{1,6})([A-Za-z]+|[.\-][A-Za-z0-9]+)?$/);
+        if (m && !isYearOnly(m[1])) {
+          seqNum = Number(m[1]);
+          seqSuffix = (m[2] || '').trim();
+          hasSeq = true;
+          break;
+        }
+      }
+    }
+
+    return { year, hasSeq, seqNum, seqSuffix, raw };
+  }
+
+  function compareSuratKeputusanOrder(a, b) {
+    const pa = parseFlexibleDocSequence(a?.nomorSurat, parseYearFromDate(a?.tanggalSurat));
+    const pb = parseFlexibleDocSequence(b?.nomorSurat, parseYearFromDate(b?.tanggalSurat));
+    if (pa.year !== pb.year) return (pa.year || 0) - (pb.year || 0);
+    if (pa.hasSeq !== pb.hasSeq) return pa.hasSeq ? -1 : 1;
+    if (pa.seqNum !== pb.seqNum) return pa.seqNum - pb.seqNum;
+    if (pa.seqSuffix !== pb.seqSuffix) {
+      if (!pa.seqSuffix) return -1;
+      if (!pb.seqSuffix) return 1;
+      return pa.seqSuffix.localeCompare(pb.seqSuffix, 'id', { numeric: true, sensitivity: 'base' });
+    }
+    const dtDiff = String(a?.tanggalSurat || '').localeCompare(String(b?.tanggalSurat || ''));
+    if (dtDiff !== 0) return dtDiff;
+    const rawDiff = pa.raw.localeCompare(pb.raw, 'id', { numeric: true, sensitivity: 'base' });
+    if (rawDiff !== 0) return rawDiff;
+    return (a?.createdAt || 0) - (b?.createdAt || 0);
+  }
+
+  function compareSopOrder(a, b) {
+    const pa = parseFlexibleDocSequence(a?.kodeSop, parseYearFromDate(a?.tanggalPembuatan || a?.tanggalPengesahan));
+    const pb = parseFlexibleDocSequence(b?.kodeSop, parseYearFromDate(b?.tanggalPembuatan || b?.tanggalPengesahan));
+    if (pa.year !== pb.year) return (pa.year || 0) - (pb.year || 0);
+    if (pa.hasSeq !== pb.hasSeq) return pa.hasSeq ? -1 : 1;
+    if (pa.seqNum !== pb.seqNum) return pa.seqNum - pb.seqNum;
+    if (pa.seqSuffix !== pb.seqSuffix) {
+      if (!pa.seqSuffix) return -1;
+      if (!pb.seqSuffix) return 1;
+      return pa.seqSuffix.localeCompare(pb.seqSuffix, 'id', { numeric: true, sensitivity: 'base' });
+    }
+    const dtDiff = String(a?.tanggalPembuatan || a?.tanggalPengesahan || '').localeCompare(String(b?.tanggalPembuatan || b?.tanggalPengesahan || ''));
+    if (dtDiff !== 0) return dtDiff;
+    const rawDiff = pa.raw.localeCompare(pb.raw, 'id', { numeric: true, sensitivity: 'base' });
+    if (rawDiff !== 0) return rawDiff;
+    return (a?.createdAt || 0) - (b?.createdAt || 0);
+  }
+
+  function calcAgeAndRetirement(tanggalLahir, kategoriStatus = 'Pendidik') {
+    // Hitung BUP otomatis: Pendidik 60 tahun, Tenaga Kependidikan 58 tahun
+    const bup = String(kategoriStatus || '').toLowerCase().includes('tenaga') ? 58 : 60;
     const parts = String(tanggalLahir).split('-').map(Number);
     if (parts.length !== 3 || parts.some(isNaN)) {
       return { usia: null, usiaLabel: '-', bup, pensiunYear: null, pensiunLabel: `- (BUP ${bup} Thn)` };
@@ -3524,6 +3659,10 @@
 
     if (navKey === 'surat-keluar') {
       rows.sort(compareSuratKeluarOrder);
+    } else if (navKey === 'surat-keputusan') {
+      rows.sort(compareSuratKeputusanOrder);
+    } else if (navKey === 'sop') {
+      rows.sort(compareSopOrder);
     } else if (navKey === 'duk-pegawai') {
       rows.sort((a, b) => {
         const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : Number.MAX_SAFE_INTEGER;
@@ -4260,7 +4399,7 @@
           doc.setTextColor(100, 116, 139);
           doc.setDrawColor(226, 232, 240);
           doc.line(10, pageH - 11, pageW - 10, pageH - 11);
-          doc.text(`SIPADU SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 10, pageH - 6.8);
+          doc.text(`E-Arsip SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 10, pageH - 6.8);
           doc.text(`Halaman ${i} dari ${totalPages}`, pageW - 10, pageH - 6.8, { align: 'right' });
         }
 
@@ -4322,7 +4461,7 @@
 
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text(`SIPADU SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 16, pageH - 10);
+    doc.text(`E-Arsip SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 16, pageH - 10);
     doc.text('Halaman 1 dari 1', pageW - 16, pageH - 10, { align: 'right' });
 
     doc.save(`Rekap_EArsip_SMAN38_${getLocalTodayISO()}.pdf`);
@@ -4598,8 +4737,9 @@
       fields = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="${lblCls}">Nomor Surat Keputusan (SK)</label>
+            <label class="${lblCls}">Nomor Surat Keputusan (SK) (Isi Manual / Fleksibel)</label>
             <input name="nomorSurat" required value="${escapeHtml(item.nomorSurat || '')}" placeholder="Contoh: SK-002/SMAN38/2026" class="${inpCls}" />
+            <p class="text-[10px] text-slate-400 mt-1">Boleh melewati nomor; nomor yang dilewati tidak tampil kosong dan otomatis tersusun urut saat diinput.</p>
           </div>
           <div>
             <label class="${lblCls}">Tanggal Surat</label>
@@ -4672,8 +4812,9 @@
       fields = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="${lblCls}">Kode SOP</label>
+            <label class="${lblCls}">Kode SOP (Isi Manual / Fleksibel)</label>
             <input name="kodeSop" required value="${escapeHtml(item.kodeSop || '')}" placeholder="Contoh: SOP-TU-001/2026" class="${inpCls}" />
+            <p class="text-[10px] text-slate-400 mt-1">Boleh melewati nomor; nomor yang dilewati tidak tampil kosong dan otomatis tersusun urut saat diinput.</p>
           </div>
           <div>
             <label class="${lblCls}">Bidang</label>
@@ -4986,7 +5127,7 @@
         title: 'Reset Password Admin',
         input: 'email',
         inputLabel: 'Masukkan email Admin terdaftar',
-        inputPlaceholder: 'admin@sman38jkt.sch.id',
+        inputPlaceholder: '..........@sipadu.com',
         showCancelButton: true,
         confirmButtonText: 'Kirim Link Reset',
         cancelButtonText: 'Batal',
