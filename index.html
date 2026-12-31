@@ -752,7 +752,7 @@
           <div id="portal-panel-login">
             <div class="mb-6">
               <span class="inline-block rounded-lg bg-brand-50 dark:bg-brand-600/20 px-3 py-1 text-xs font-bold text-brand-600 dark:text-blue-300 mb-2">ADMIN AUTHENTICATION</span>
-              <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Selamat Datang</h3>
+              <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Selamat Datang Admin Tata Usaha</h3>
               <p class="text-sm text-slate-500 dark:text-slate-300 mt-1">Masuk menggunakan akun Administrator SMA Negeri 38 Jakarta.</p>
             </div>
 
@@ -812,8 +812,8 @@
 
             <form id="form-guest-request" class="space-y-3.5">
               <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap Pemohon / Instansi</label>
-                <input id="guest-nama" type="text" required placeholder="Contoh: Reza Wirawan (Kelas XII.1)"
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Nama Lengkap Pemohon</label>
+                <input id="guest-nama" type="text" required placeholder="Contoh: Reza Wirawan (XII.1)"
                   class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-white focus:border-brand-600 outline-none" />
               </div>
 
@@ -839,9 +839,9 @@
                 <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Jenis Surat (Pilih atau Tulis Manual)</label>
                 <select id="guest-jenis-select"
                   class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-white focus:border-brand-600 outline-none">
-                  <option value="Surat Keterangan Aktif Siswa">Surat Keterangan Kegiatan Murid</option>
-                  <option value="Surat Keterangan Berkelakuan Baik">Surat Rekomendasi</option>
-                  <option value="Surat Rekomendasi Beasiswa / Lomba">Surat Tugas</option>
+                  <option value="Surat Keterangan Kegiatan Murid">Surat Keterangan Kegiatan Murid</option>
+                  <option value="Surat Rekomendasi">Surat Rekomendasi</option>
+                  <option value="Surat Tugas">Surat Tugas</option>
                   <option value="__MANUAL__">-- Lainnya (Tulis Manual) --</option>
                 </select>
                 <input id="guest-jenis-manual" type="text" placeholder="Ketik jenis surat yang dibutuhkan..."
@@ -849,7 +849,7 @@
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Keterangan / Keperluan</label>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Keterangan / Rincian Surat</label>
                 <textarea id="guest-keterangan" rows="3" required placeholder="Jelaskan keperluan surat secara singkat..."
                   class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-800 dark:text-white focus:border-brand-600 outline-none"></textarea>
               </div>
@@ -882,7 +882,7 @@
           <!-- PANEL C: CEK TIKET & DOWNLOAD SURAT -->
           <div id="portal-panel-ticket-check" class="hidden">
             <div class="mb-5">
-              <span class="inline-block rounded-lg bg-purple-50 dark:bg-purple-900/30 px-3 py-1 text-xs font-bold text-purple-600 dark:text-purple-300 mb-2">PELACAKAN TIKET REAL-TIME</span>
+              <span class="inline-block rounded-lg bg-purple-50 dark:bg-purple-900/30 px-3 py-1 text-xs font-bold text-purple-600 dark:text-purple-300 mb-2">PELACAKAN TIKET</span>
               <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white">Cek Proses Permintaan Surat</h3>
               <p class="text-sm text-slate-500 dark:text-slate-300 mt-1">Masukkan kode tiket Anda untuk melihat status dan mengunduh file surat yang telah selesai.</p>
             </div>
@@ -903,7 +903,7 @@
       </div>
 
       <div class="text-center text-xs text-blue-100/90 pt-1">
-        &copy; <span id="footer-year"></span> SMA Negeri 38 Jakarta. All rights reserved.
+        &copy; <span id="footer-year"></span> Tata Usaha SMA Negeri 38 Jakarta. All rights reserved.
       </div>
     </div>
   </section>
@@ -1087,7 +1087,7 @@
           <div class="shrink-0 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#EBF3FF] via-[#F3F8FF] to-[#DBEAFE] dark:from-slate-800 dark:via-slate-800 dark:to-brand-800/40 border border-blue-100 dark:border-slate-700 px-5 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-soft">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-lg sm:text-xl font-extrabold text-brand-700 dark:text-white tracking-tight leading-tight">Selamat Datang, Admin Tata Usaha SMAN 38 Jakarta</h3>
+                <h3 class="text-lg sm:text-xl font-extrabold text-brand-700 dark:text-white tracking-tight leading-tight">Selamat Datang, Admin Tata Usaha SMA Negeri 38 Jakarta</h3>
               </div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 truncate">
                 Pantau seluruh arsip persuratan, agenda sekolah, layanan tamu dan data kepegawaian secara real-time.
@@ -1494,7 +1494,6 @@
     storageBucket: "sipadu-18db7.firebasestorage.app",
     messagingSenderId: "1079168359122",
     appId: "1:1079168359122:web:b1f80f8e16b90c5069eb0b"
-
   };
 
   // KONFIGURASI LOGO LOKAL (Ganti dengan path file logo Anda, misal: 'logo png samping.png' atau 'assets/logo.png')
@@ -4399,7 +4398,7 @@
           doc.setTextColor(100, 116, 139);
           doc.setDrawColor(226, 232, 240);
           doc.line(10, pageH - 11, pageW - 10, pageH - 11);
-          doc.text(`E-Arsip SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 10, pageH - 6.8);
+          doc.text(`SIPADU SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 10, pageH - 6.8);
           doc.text(`Halaman ${i} dari ${totalPages}`, pageW - 10, pageH - 6.8, { align: 'right' });
         }
 
@@ -4439,7 +4438,7 @@
     const pageH = doc.internal.pageSize.getHeight();
     const printedDate = `${formatDateID(getLocalTodayISO())} • ${getLocalTimeHHMM()} WIB`;
 
-    drawPdfLetterhead(doc, 'Rekapitulasi Data E-Arsip', `Per Tanggal: ${printedDate}`, pageW);
+    drawPdfLetterhead(doc, 'Rekapitulasi Data SIPADU', `Per Tanggal: ${printedDate}`, pageW);
 
     doc.autoTable({
       head: [['No', 'Kategori Data / Modul', 'Jumlah Record']],
@@ -4456,15 +4455,15 @@
     const sigY = (doc.lastAutoTable?.finalY || 140) + 14;
     doc.setFontSize(9.5);
     doc.text(`Jakarta, ${formatDateID(getLocalTodayISO())}`, pageW - 50, sigY, { align: 'center' });
-    doc.text('Kepala Tata Usaha / Admin', pageW - 50, sigY + 5, { align: 'center' });
+    doc.text('Kasubbag Tata Usaha / Admin', pageW - 50, sigY + 5, { align: 'center' });
     doc.text('( ..................................... )', pageW - 50, sigY + 24, { align: 'center' });
 
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text(`E-Arsip SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 16, pageH - 10);
+    doc.text(`SIPADU SMA Negeri 38 Jakarta • Dicetak: ${printedDate}`, 16, pageH - 10);
     doc.text('Halaman 1 dari 1', pageW - 16, pageH - 10, { align: 'right' });
 
-    doc.save(`Rekap_EArsip_SMAN38_${getLocalTodayISO()}.pdf`);
+    doc.save(`Rekap_SIPADU_SMAN38_${getLocalTodayISO()}.pdf`);
     toast('Rekap PDF berhasil diunduh!');
   };
 
@@ -4477,80 +4476,131 @@
     const item = state.data[meta.col].find(x => x.id === id);
     if (!item) return;
 
-    const labelMap = {
-      nomorAgenda: 'Nomor Agenda',
-      nomorSurat: 'Nomor Surat',
-      nomorArsip: 'Nomor Arsip',
-      tanggalSurat: 'Tanggal Surat',
-      tanggalDiterima: 'Tanggal Diterima',
-      tanggalMasuk: 'Tanggal Masuk',
-      tanggalDokumen: 'Tanggal Dokumen',
-      asalSurat: 'Asal Surat',
-      asalArsip: 'Asal Arsip',
-      tujuanSurat: 'Tujuan Surat',
-      tujuanArsip: 'Tujuan Arsip',
-      klasifikasi: 'Klasifikasi Surat',
-      kodeKlasifikasi: 'Kode Klasifikasi',
-      jenisSurat: 'Jenis Surat',
-      jenisDokumen: 'Jenis Dokumen',
-      perihal: 'Perihal',
-      statusDisposisi: 'Status Disposisi',
-      tujuanDisposisi: 'Tujuan Disposisi',
-      statusSurat: 'Status Surat',
-      ringkasan: 'Ringkasan Isi',
-      keterangan: 'Keterangan',
-      kodeSop: 'Kode SOP',
-      bidang: 'Bidang SOP',
-      tanggalPembuatan: 'Tanggal Pembuatan',
-      tanggalRevisi: 'Tanggal Revisi',
-      tanggalPengesahan: 'Tanggal Pengesahan',
-      namaSop: 'Nama Standar Operasional Prosedur',
-      kodeTiket: 'Kode Tiket',
-      namaPemohon: 'Nama Pemohon',
-      hari: 'Hari',
-      tanggal: 'Tanggal',
-      waktu: 'Waktu',
-      status: 'Status',
-      catatanAdmin: 'Catatan Admin',
-      kode: 'Kode Klasifikasi',
-      nama: 'Nama / Kategori',
-      kodeJenis: 'Kode Jenis',
-      namaJenis: 'Nama Jenis Surat',
-      nip: 'NIP / NIPPPK / NIKKI',
-      nuptk: 'NUPTK',
-      nrk: 'NRK',
-      pangkatGol: 'Pangkat / Golongan',
-      tmtGol: 'TMT Golongan',
-      jabatan: 'Jabatan / Mata Pelajaran',
-      jenjang: 'Jenjang Pendidikan',
-      jurusan: 'Jurusan',
-      universitas: 'Universitas',
-      tahunLulus: 'Tahun Lulus',
-      tempatLahir: 'Tempat Lahir',
-      tanggalLahir: 'Tanggal Lahir',
-      jenisKelamin: 'Jenis Kelamin',
-      agama: 'Agama',
-      kategoriStatus: 'Kategori PTK',
-      statusKepegawaian: 'Status Kepegawaian',
-      fileName: 'Nama File',
-      fileHasilName: 'File Hasil'
+    const kkMap = new Map((state.data.kode_klasifikasi || []).map(k => [k.kode, k.nama]));
+    const getKlasifikasiLabel = (kode) => {
+      if (!kode) return '-';
+      return kkMap.has(kode) ? `${kode} — ${kkMap.get(kode)}` : kode;
     };
 
-    const hiddenKeys = new Set(['id', 'createdAt', 'updatedAt', 'fileUrl', 'fileHasilUrl']);
-    const entries = Object.entries(item).filter(([k]) => !hiddenKeys.has(k) && labelMap[k]);
-    if (type === 'duk-pegawai') {
-      const calc = calcAgeAndRetirement(item.tanggalLahir, item.kategoriStatus);
-      entries.push(['__usia', calc.usiaLabel], ['__pensiun', `${calc.pensiunLabel} (BUP ${calc.bup} Thn)`]);
-      labelMap.__usia = 'Usia (Otomatis)';
-      labelMap.__pensiun = 'Perkiraan Pensiun';
-    }
+    const dukIdx = type === 'duk-pegawai'
+      ? getFilteredRows('duk-pegawai').findIndex(r => r.id === id)
+      : -1;
+    const dukUrut = dukIdx >= 0 ? String(dukIdx + 1) : (item.sortOrder ?? '-');
+    const dukCalc = type === 'duk-pegawai'
+      ? calcAgeAndRetirement(item.tanggalLahir, item.kategoriStatus)
+      : null;
 
-    const htmlRows = entries.map(([k, v]) => `
+    // Urutan field detail mengikuti urutan kolom masing-masing tabel dari kiri ke kanan
+    const orderedFieldsMap = {
+      'surat-masuk': [
+        ['Nomor Agenda', item.nomorAgenda],
+        ['Nomor Surat', item.nomorSurat],
+        ['Tanggal Surat', item.tanggalSurat],
+        ['Tanggal Diterima', item.tanggalDiterima],
+        ['Asal Surat', item.asalSurat],
+        ['Perihal', item.perihal],
+        ['Klasifikasi Surat', item.klasifikasi],
+        ['Status Disposisi', item.statusDisposisi || 'Belum Didisposisi'],
+        ['Tujuan Disposisi', item.tujuanDisposisi],
+        ['Nama File', item.fileName]
+      ],
+      'surat-keluar': [
+        ['Nomor Surat', item.nomorSurat],
+        ['Kode Klasifikasi', getKlasifikasiLabel(item.kodeKlasifikasi)],
+        ['Jenis Surat', item.jenisSurat],
+        ['Tanggal Surat', item.tanggalSurat],
+        ['Tujuan Surat', item.tujuanSurat],
+        ['Perihal', item.perihal],
+        ['Keterangan', item.keterangan],
+        ['Status Surat', item.statusSurat || 'Proses'],
+        ['Nama File', item.fileName]
+      ],
+      'surat-keputusan': [
+        ['Nomor Surat SK', item.nomorSurat],
+        ['Tanggal Surat', item.tanggalSurat],
+        ['Jenis Surat', item.jenisSurat],
+        ['Tujuan Surat', item.tujuanSurat],
+        ['Perihal', item.perihal],
+        ['Keterangan', item.keterangan],
+        ['Nama File', item.fileName]
+      ],
+      'arsip-umum': [
+        ['Nomor Arsip', item.nomorArsip],
+        ['Tanggal Masuk', item.tanggalMasuk],
+        ['Tanggal Dokumen', item.tanggalDokumen],
+        ['Jenis Dokumen', item.jenisDokumen],
+        ['Asal Arsip', item.asalArsip],
+        ['Tujuan Arsip', item.tujuanArsip],
+        ['Ringkasan Isi', item.ringkasan],
+        ['Keterangan', item.keterangan],
+        ['Nama File', item.fileName]
+      ],
+      'sop': [
+        ['Kode SOP', item.kodeSop],
+        ['Bidang', item.bidang],
+        ['Tanggal Pembuatan', item.tanggalPembuatan],
+        ['Tanggal Revisi', item.tanggalRevisi],
+        ['Tanggal Pengesahan', item.tanggalPengesahan],
+        ['Nama Standar Operasional Prosedur', item.namaSop],
+        ['Nama File', item.fileName]
+      ],
+      'layanan-tamu': [
+        ['Kode Tiket', item.kodeTiket],
+        ['Pemohon', item.namaPemohon],
+        ['Hari', item.hari],
+        ['Tanggal', item.tanggal],
+        ['Waktu', item.waktu],
+        ['Jenis Surat', item.jenisSurat],
+        ['Keterangan', item.keterangan],
+        ['Status', item.status || 'Menunggu'],
+        ['Catatan Admin', item.catatanAdmin],
+        ['File Hasil', item.fileHasilName]
+      ],
+      'kode-klasifikasi': [
+        ['Kode Klasifikasi', item.kode],
+        ['Nama / Kategori Klasifikasi', item.nama],
+        ['Keterangan', item.keterangan]
+      ],
+      'jenis-surat': [
+        ['Kode Jenis', item.kodeJenis],
+        ['Nama Jenis Surat', item.namaJenis],
+        ['Keterangan', item.keterangan]
+      ],
+      'duk-pegawai': [
+        ['Nomor Urut', dukUrut],
+        ['Nama Lengkap', item.nama],
+        ['NIP / NIPPPK / NIKKI', item.nip],
+        ['NUPTK', item.nuptk],
+        ['NRK', item.nrk],
+        ['Pangkat / Golongan', item.pangkatGol],
+        ['TMT Golongan', item.tmtGol],
+        ['Jabatan / Mata Pelajaran', item.jabatan],
+        ['Jenjang Pendidikan', item.jenjang],
+        ['Jurusan', item.jurusan],
+        ['Universitas', item.universitas],
+        ['Tahun Lulus', item.tahunLulus],
+        ['Tempat Lahir', item.tempatLahir],
+        ['Tanggal Lahir', item.tanggalLahir],
+        ['Jenis Kelamin', item.jenisKelamin],
+        ['Agama', item.agama],
+        ['Kategori PTK', item.kategoriStatus],
+        ['Status Kepegawaian', item.statusKepegawaian],
+        ['Usia (Otomatis)', dukCalc ? dukCalc.usiaLabel : '-'],
+        ['Perkiraan Pensiun', dukCalc ? `${dukCalc.pensiunLabel} (BUP ${dukCalc.bup} Thn)` : '-']
+      ]
+    };
+
+    const entries = orderedFieldsMap[type] || [];
+
+    const htmlRows = entries.map(([label, val]) => {
+      const displayVal = (val === null || val === undefined || val === '') ? '-' : val;
+      return `
       <div class="grid grid-cols-[155px_12px_1fr] gap-1 text-left text-xs py-1.5 border-b border-slate-200/70 dark:border-slate-700/70 last:border-b-0">
-        <span class="font-bold text-slate-500 dark:text-slate-400">${escapeHtml(labelMap[k] || k)}</span>
+        <span class="font-bold text-slate-500 dark:text-slate-400">${escapeHtml(label)}</span>
         <span class="font-bold text-slate-400">:</span>
-        <span class="font-semibold text-slate-800 dark:text-slate-100 break-words">${escapeHtml(v || '-')}</span>
-      </div>`).join('');
+        <span class="font-semibold text-slate-800 dark:text-slate-100 break-words">${escapeHtml(displayVal)}</span>
+      </div>`;
+    }).join('');
 
     const safeFile = sanitizeUrl(item.fileUrl || item.fileHasilUrl);
     const fName = item.fileName || item.fileHasilName || 'Dokumen';
